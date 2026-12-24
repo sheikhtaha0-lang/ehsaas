@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --ehsaas-bg: #faf8f4;
+  --ehsaas-bg-soft: #f2ede3;
+  --ehsaas-surface: #ffffff;
+  --ehsaas-ink: #11201a;
+  --ehsaas-muted: #4b5d56;
+  --ehsaas-emerald: #0b4f3a;
+  --ehsaas-emerald-dark: #07392a;
+  --ehsaas-emerald-soft: #eaf4ef;
+  --ehsaas-gold: #c88a2e;
+  --ehsaas-gold-soft: #fbf4e6;
+  --ehsaas-border: #dfd9cc;
+}
+
+html[data-font-scale="sm"] {
+  font-size: 14.5px;
+}
+
+html[data-font-scale="md"] {
+  font-size: 16px;
+}
+
+html[data-font-scale="lg"] {
+  font-size: 18px;
+}
+
+html[data-contrast="high"] {
+  --ehsaas-bg: #ffffff;
+  --ehsaas-bg-soft: #f5f5f5;
+  --ehsaas-surface: #ffffff;
+  --ehsaas-ink: #000000;
+  --ehsaas-muted: #1a1a1a;
+  --ehsaas-emerald: #003d29;
+  --ehsaas-emerald-dark: #002619;
+  --ehsaas-emerald-soft: #e6f4ee;
+  --ehsaas-gold: #8a5600;
+  --ehsaas-gold-soft: #fff6db;
+  --ehsaas-border: #111111;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ehsaas-bg);
+  color: var(--ehsaas-ink);
+}
+
+body {
+  background-color: var(--ehsaas-bg);
+  color: var(--ehsaas-ink);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+/* Urdu RTL Typography — Naskh for crisp body/forms, Nastaliq for expressive headings */
+html[dir="rtl"] body {
+  font-family: var(--font-urdu-body), "Noto Naskh Arabic", Tahoma, sans-serif;
+  line-height: 1.85;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+html[dir="rtl"] .font-display {
+  font-family: var(--font-urdu-display), var(--font-urdu-body), serif;
+  line-height: 2.05;
+  letter-spacing: 0 !important;
+}
+
+/* Keep CNICs, phone numbers, PKR currency, URLs & Tracking IDs readable LTR inside Urdu RTL */
+.ltr-token {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-jakarta), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle Islamic geometric lattice pattern for civic warmth */
+.ehsaas-pattern {
+  background-image: radial-gradient(rgba(11, 79, 58, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Focus rings for keyboard & screen-reader accessibility */
+:focus-visible {
+  outline: 3px solid var(--ehsaas-gold);
+  outline-offset: 2px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
